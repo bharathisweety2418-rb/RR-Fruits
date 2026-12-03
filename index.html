@@ -7,7 +7,8 @@
   <meta name="description" content="Order fresh fruits from RR Fruits. Freshness delivered to your doorstep.">
   <title>RR Fruits | Fresh Fruits Delivered</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root{--green:#176b3a;--green2:#238b4b;--ink:#183126;--muted:#64746a;--bg:#f5f8f4;--line:#e3ebe3}
     *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
@@ -19,7 +20,7 @@
     .hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px;color:#155b32}.hero p{margin:0;color:#42664d}.hero .fruit{font-size:58px}
     main{max-width:1080px;margin:0 auto;padding:0 18px 40px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head small{color:var(--muted)}
     .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}.product{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 2px 8px #153b1a08}
-    .emoji{height:95px;display:grid;place-items:center;font-size:62px;background:#f6faf5;border-radius:12px}.product h3{margin:12px 0 4px;font-size:17px}.product p{margin:0 0 12px;color:var(--muted);font-size:13px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:bold}.add{border:0;background:var(--green);color:white;border-radius:20px;padding:8px 13px;font-weight:bold;cursor:pointer}
+    .product-image{width:100%;height:150px;object-fit:cover;display:block;background:#f6faf5;border-radius:12px}.product h3{margin:12px 0 4px;font-size:17px}.product p{margin:0 0 12px;color:var(--muted);font-size:13px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:bold}.add{border:0;background:var(--green);color:white;border-radius:20px;padding:8px 13px;font-weight:bold;cursor:pointer}
     .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:24px}.panel h2{margin:0 0 12px}.cart-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty button{border:1px solid var(--line);background:#f7faf7;border-radius:8px;padding:4px 9px;cursor:pointer}.empty{color:var(--muted);font-size:14px}
     form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{font-size:13px;font-weight:bold;display:grid;gap:6px}input,textarea,select{width:100%;padding:11px;border:1px solid #ccd9ce;border-radius:9px;font:inherit;background:white}textarea{min-height:78px;resize:vertical}.wide{grid-column:1/-1}.submit{background:#168044;color:white;border:0;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}.note{font-size:12px;color:var(--muted);line-height:1.5}.delivery{margin-top:16px;background:#f0f7ef;padding:12px;border-radius:10px;font-size:13px;color:#365c3e}
     footer{text-align:center;color:var(--muted);padding:24px 16px;font-size:13px}
@@ -30,7 +31,7 @@
 <header><div class="top"><div class="brand"><img src="icon.svg" alt=""><div><h1>RR Fruits</h1><p>Fresh Fruits Delivered to Your Doorstep</p></div></div><div class="cart-pill">🛒 Cart: <span id="cartCount">0</span></div></div></header>
 <section class="hero"><div class="hero-inner"><div><h2>Freshness at your doorstep!</h2><p>Choose your favourite fruits and order directly from RR Fruits.</p></div><div class="fruit" aria-hidden="true">🍎🍌🍊</div></div></section>
 <main>
-  <div class="section-head"><h2>Shop fresh fruits</h2><small>Prices are editable sample prices</small></div>
+  <div class="section-head"><h2>Shop fresh fruits</h2><small>Fresh fruit prices</small></div>
   <div class="products" id="products"></div>
   <section class="panel" id="cartPanel"><h2>Your cart</h2><div id="cartItems" class="empty">Your cart is empty. Add some fresh fruits!</div><div id="total" style="font-weight:bold;margin-top:12px"></div></section>
   <section class="panel"><h2>Delivery details</h2>
@@ -51,17 +52,17 @@
 <script>
 const WHATSAPP_NUMBER = "9398617968"; // Replace if your business WhatsApp number changes.
 const products = [
-  {id:"apple",name:"Apples",unit:"per kg",price:180,emoji:"🍎"},
-  {id:"banana",name:"Bananas",unit:"per dozen",price:60,emoji:"🍌"},
-  {id:"pomegranate",name:"Pomegranate",unit:"per kg",price:160,emoji:"ザ"},
-  {id:"guava",name:"Guava",unit:"per kg",price:80,emoji:"🍐"},
-  {id:"orange",name:"Oranges",unit:"per kg",price:90,emoji:"🍊"},
-  {id:"papaya",name:"Papaya",unit:"each",price:50,emoji:"🍈"}
+  {id:"apple",name:"Apples",unit:"per kg",price:179,image:"fruits/apple.jpg"},
+  {id:"banana",name:"Bananas",unit:"per dozen",price:70,image:"fruits/banana.jpg"},
+  {id:"pomegranate",name:"Pomegranate",unit:"per kg",price:159,image:"fruits/pomegranate.jpg"},
+  {id:"guava",name:"Guava",unit:"per kg",price:149,image:"fruits/guava.jpg"},
+  {id:"orange",name:"Oranges",unit:"per kg",price:99,image:"fruits/orange.jpg"},
+  {id:"papaya",name:"Papaya",unit:"each",price:60,image:"fruits/papaya.jpg"}
 ];
 let cart = {};
 const money = n => "₹" + n.toFixed(2).replace(/\.00$/,"");
 function renderProducts(){
- document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><p>${p.unit}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add('${p.id}')">Add +</button></div></article>`).join("");
+ document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><img class="product-image" src="${p.image}" alt="Fresh ${p.name}" loading="lazy"><h3>${p.name}</h3><p>${p.unit}</p><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add('${p.id}')">Add +</button></div></article>`).join("");
 }
 function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
 function change(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}

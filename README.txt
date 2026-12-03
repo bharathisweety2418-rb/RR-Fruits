@@ -1,22 +1,22 @@
-RR FRUITS WEBSITE
+RR FRUITS WEBSITE UPDATE
 
-Files:
-- index.html: storefront, fruit catalogue, cart and WhatsApp order checkout
-- manifest.webmanifest: installable PWA settings
-- sw.js: basic offline cache
-- icon.svg: app icon
+Upload/replace these files in your existing GitHub repository (RR-Fruits):
+- index.html (updated actual prices and fruit photos)
+- manifest.webmanifest (Android PWA icons)
+- sw.js (updated cache)
+- icon-192.png and icon-512.png
+- entire fruits folder containing six JPG photos
 
-PUBLISH WITH GITHUB PAGES:
-1. Open your rr-fruits repository on GitHub.
-2. Click Add file > Upload files.
-3. Upload all four files (index.html, manifest.webmanifest, sw.js, icon.svg) from this folder.
-4. Commit changes to the main branch.
-5. Open Settings > Pages.
-6. Under Build and deployment, choose Deploy from a branch; select main and / (root); Save.
-7. Wait for the published URL shown in Settings > Pages.
+Prices now set to:
+Apples ₹179/kg; Bananas ₹70/dozen; Guava ₹149/kg; Pomegranate ₹159/kg; Oranges ₹99/kg; Papaya ₹60/each.
 
-IMPORTANT:
-- Product prices are SAMPLE prices. Edit them in index.html before accepting orders.
-- WhatsApp number is currently set to 9398617968. Change WHATSAPP_NUMBER in index.html if needed.
-- UPI is not an automated payment gateway yet; confirm UPI details directly with customers.
-- Test an order before sharing the website publicly.
+HOW TO UPDATE GITHUB:
+1. Extract this ZIP on your computer.
+2. Open your RR-Fruits repository on GitHub.
+3. Choose Add file > Upload files.
+4. Drag all listed files and the complete fruits folder into the upload area.
+5. Commit changes to the main branch.
+6. Wait 2-5 minutes, then open your website and refresh.
+7. If an older version remains on your phone, close Chrome and reopen the site; remove and reinstall the home-screen app if needed.
+
+NOTE: Prices update only after you upload and commit these files. Test WhatsApp checkout before sharing with customers.
